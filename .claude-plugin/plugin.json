@@ -1,4 +1,3 @@
-
 {
   "name": "olachill-travel",
   "displayName": "OlaChill Travel",
@@ -11,5 +10,6 @@
   "homepage": "https://olachill.com",
   "privacyPolicyUrl": "https://olachill.com/en/privacy-policy",
   "repository": "https://github.com/dang13021993/olachill-claude-plugin",
-  "license": "MIT"
+  "license": "MIT",
+  "icon": ".claude-plugin/icon.png"
 }
