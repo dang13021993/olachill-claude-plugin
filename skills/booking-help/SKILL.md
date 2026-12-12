@@ -1,10 +1,14 @@
 ---
 name: booking-help
-description: Use when an OlaChill customer wants to check the status of their existing booking or quote request with its reference and original contact email.
+description: Use when a traveller asks where to check, change or cancel an existing OlaChill booking or quotation request.
 ---
 
-# Check an OlaChill booking or request
+# OlaChill booking or quotation status
 
-Only call `get_booking_status` after the customer supplies the booking/request reference and the email used to create it. Request only whichever of those two details is missing. Never guess another person's reference or request their payment details.
+Use `get_booking_portal_link` with locale and optional `section` (`orders` or `luggage`) to give the traveller the official portal, or send them to [OlaChill My Orders](https://olachill.com/en/orders) or
+the official management link in their original OlaChill confirmation. For a
+quotation request that does not appear in My Orders, they can reply to their
+original request email.
 
-Return the exact status and next step reported by the tool. A pending quote is not a confirmed reservation. Do not claim a refund, amendment, cancellation or payment was completed unless a dedicated authorized tool explicitly performs and confirms it. For modifications direct the user to the official support or booking management channel returned by OlaChill.
+- Do not ask for a booking reference, email address, password, one-time code or card details in Claude for lookup.
+- Do not guess a booking status or say a quote, booking, cancellation, refund or payment was confirmed without evidence.

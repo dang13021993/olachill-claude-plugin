@@ -1,17 +1,25 @@
-
+---
 name: private-transport
-description: Use for Japan airport transfers, private chauffeurs, or group coach and minibus estimates in Japan and supported Schengen Europe routes via OlaChill.
+description: Use when a traveller needs private airport transfers, a chauffeur, or a charter coach, bus or minibus for a group in Japan or supported Schengen-area Europe routes.
 ---
 
-# OlaChill private transport
+# OlaChill private transport and charter quotes
 
-Choose the specific MCP tool before suggesting a vehicle.
+Select the narrowest relevant MCP tool.
 
-- For private airport or resort transfers use `search_private_transfers`. Respect passenger and luggage capacity; fares are generally per vehicle.
-- For chauffeured cars by the day or hour use `search_chauffeur_services`.
-- For group buses/coaches/minibuses, use `search_charter_vehicles`, followed by `get_charter_quote` when itinerary, date and passenger count are known.
-- Follow the current tool response for vehicle capacity, day length, inclusions, estimated prices and the regions served. Never promise real-time availability unless a dedicated verified source returns it.
+- For private Japanese airport or resort transfers for up to six passengers use `search_private_transfers`; account for passenger and large-suitcase limits. Do not mistake a per-vehicle price for a per-person price.
+- For a chauffeur by the hour or by the day use `search_chauffeur_services`.
+- For groups needing a coach, bus, minibus or van use `search_charter_vehicles` to find fitting capacities, then `get_charter_quote` for a specific itinerary and date.
+- Japan coach estimates are based on the currently published 10-hour daily package; Schengen Europe prices may be ranges. Always follow the live tool result rather than a cached rate table.
+- If luggage could make a listed vehicle unsuitable, state that and request only the missing luggage details.
 
-## Sending a quote request
+## Sending a charter quotation request (write action)
 
-`request_charter_quote` sends a real quotation inquiry to OlaChill. It is NOT a reservation and does not take payment. Call it only after showing the quote/itinerary and when the user explicitly authorizes sending that request, with the required contact details. Set `user_confirmed: true` only after explicit authorization. Do not send test or speculative enquiries. Never disclose another customer's information.
+`request_charter_quote` creates and emails an actual supplier inquiry. Never call it for price comparison or a hypothetical itinerary. Call only when ALL conditions hold:
+
+1. The user explicitly asks you to send the exact quotation inquiry.
+2. You already showed the estimated itinerary, date, passengers, vehicle and limitations.
+3. The user has supplied the contact information required by the tool and agreed to submit it.
+4. Set `user_confirmed: true` only after that explicit agreement.
+
+Explain that the request does **not** reserve a vehicle or collect payment. Never invent availability or supplier acceptance. Do not submit duplicate requests to test the connector.
