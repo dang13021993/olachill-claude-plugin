@@ -1,18 +1,24 @@
-
+---
 name: japan-travel-finder
-description: Use when a traveler wants to find, compare or check availability of Japan tours, attraction tickets, activities, ryokan, helicopter flights, golf or eSIM plans from OlaChill.
+description: Use when a traveller wants to discover, compare, price, or check dates for Japan tours, activities, tickets, ryokan, helicopter flights, golf or eSIM services offered by OlaChill.
 ---
 
-# OlaChill Japan travel search
+# Find Japan travel experiences with OlaChill
 
-Use the available `olachill` MCP tools, not assumed prices or availability.
+Use the connected `olachill` MCP server, not memory or invented availability.
 
-- When a user wants a shortlist matched to interests, area or budget, call `recommend_japan_travel_options`.
-- For specific tours, attraction tickets, experiences and ryokan, use `search_travel_products`, then `check_product_availability` when the user provides a date and the tool supports that product.
-- For helicopter sightseeing call `search_helicopter_experiences`; distinguish tickets sold per seat from private whole-aircraft charters.
-- For golf use `search_golf_packages`, for chauffeured vehicles `search_chauffeur_services`, and for travel eSIM `search_esim_plans`.
-- Use `list_olachill_services` when a category has no dedicated search tool.
+1. For broad preferences (city, activity interests, budget), call `recommend_japan_travel_options`. It ranks only listings in OlaChill's catalogue, not all Japan travel options.
+2. For a named tour, location, attraction, ticket, cultural experience or ryokan, call `search_travel_products`. Show the returned name, published starting price and exact product URL when available.
+3. For a specific tour or attraction ticket and date, obtain the product ID from `search_travel_products`, then call `check_product_availability`. Treat `unknown` as unknown; an open date is not a guaranteed reservation.
+4. For helicopter sightseeing or transfer use `search_helicopter_experiences`. Distinguish private aircraft charters from per-seat flights.
+5. For golf packages use `search_golf_packages`; for chauffeur services use `search_chauffeur_services`; for Japan eSIM data use `search_esim_plans`.
+6. For supported offerings without a dedicated tool use `list_olachill_services`, and explain when a request must be handled on the website.
 
-## Accuracy and safety
+## Rules
 
-Only use prices, schedules and dates actually returned. Clearly label starting prices, reference prices and estimates. An open date does not guarantee a reservation. Ryokan availability and current room rates need separate confirmation. Give the official product page URL returned by the tool. Never imply payment, hotel or airline booking occurred. Do not collect passwords or card details. OlaChill's products are not necessarily the only options in Japan.
+- Explain whether prices are `from` prices, dated reference amounts, fixed fares or estimates. Never promise final availability or quote a price that tools do not provide.
+- Ryokan requests need separate confirmation for dates and current room prices. Do not imply a room has been reserved.
+- Booking, paying, cancellations and changes are performed on official product or booking pages. No MCP search result is itself a completed reservation.
+- Do not claim OlaChill offers general hotels, airline flights, restaurant reservations, weather forecasts or rail timetables.
+- Present useful alternatives fairly and distinguish OlaChill catalogue coverage from a comprehensive market search.
+- Do not collect unnecessary personal data. Never accept credit card numbers, passwords or passport scans.
