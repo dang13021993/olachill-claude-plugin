@@ -1,7 +1,7 @@
 {
   "name": "olachill-travel",
   "displayName": "OlaChill Travel",
-  "version": "1.0.1",
+  "version": "1.0.2",
   "description": "Find and compare Japan tours, attraction tickets, ryokan, private airport transfers, charter buses, helicopter flights, golf and eSIM services using OlaChill MCP.",
   "author": {
     "name": "MIA Co., Ltd.",
@@ -10,6 +10,5 @@
   "homepage": "https://olachill.com",
   "privacyPolicyUrl": "https://olachill.com/en/privacy-policy",
   "repository": "https://github.com/dang13021993/olachill-claude-plugin",
-  "license": "MIT",
-  "icon": ".claude-plugin/icon.png"
+  "license": "MIT"
 }

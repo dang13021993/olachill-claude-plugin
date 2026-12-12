@@ -18,7 +18,7 @@ This configuration-only Claude plugin connects to OlaChill's public remote MCP s
 
 ## Existing bookings: website handoff only
 
-Claude does not look up OlaChill booking records. The server's `get_booking_portal_link` tool takes only a language and an optional `orders` or `luggage` section, and returns an official `https://olachill.com` page where the traveller signs in or verifies access themselves. Booking references, email addresses, names, PINs and one-time codes are never requested in chat, never accepted as tool parameters and never placed in a URL. The earlier `get_booking_status` tool (reference plus email) has been removed from the server.
+Claude does not look up OlaChill booking records. For an existing booking, `get_booking_portal_link` takes only a language and an optional `orders` or `luggage` section and returns an official `https://olachill.com` page, where the traveller signs in on the website. No tool in this plugin retrieves a booking.
 
 ## Data handling
 
@@ -32,7 +32,3 @@ The public catalogue needs no login. Contact details are passed only when a trav
 - Estimate a 45-seat bus from Tokyo to Hakone for 2027-03-20; do not submit a request.
 - What options does OlaChill offer for helicopter sightseeing over Tokyo?
 - Where can I securely check my OlaChill booking?
-
-## Checks
-
-`node scripts/check-plugin.mjs` validates the manifests and skills offline. `node scripts/check-live-mcp.mjs` reads the live `tools/list` from `https://olachill.com/mcp` and fails if any tool takes booking credentials, if a retired lookup tool still answers, or if a skill names a tool the server does not offer. Both run in GitHub Actions on every pull request.
