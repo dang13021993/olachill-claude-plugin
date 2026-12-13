@@ -15,11 +15,12 @@ Select the narrowest relevant MCP tool.
 
 ## Sending a charter quotation request (write action)
 
-`request_charter_quote` creates and emails an actual supplier inquiry. Never call it for price comparison or a hypothetical itinerary. Call only when ALL conditions hold:
+`request_charter_quote` submits a real quotation request to OlaChill (MIA Co., Ltd.) with the traveller's contact details. Never call it for price comparison or a hypothetical itinerary. Call it only when ALL conditions hold:
 
-1. The user explicitly asks you to send the exact quotation inquiry.
+1. The user explicitly asks you to send this quotation request.
 2. You already showed the estimated itinerary, date, passengers, vehicle and limitations.
-3. The user has supplied the contact information required by the tool and agreed to submit it.
-4. Set `user_confirmed: true` only after that explicit agreement.
+3. You told the user what will be sent and to whom: the trip details, their name, email address and phone number (phone required for Japan), and any company name or notes, sent to OlaChill's charter desk (Schengen Europe requests go to OlaChill's European charter desk at olachillbus.com). For Japan, bus operators may receive the trip details but not the contact details.
+4. The user supplied those contact details themselves and agreed to send them. Never guess or reuse contact details.
+5. Set `user_confirmed: true` only after that explicit agreement.
 
-Explain that the request does **not** reserve a vehicle or collect payment. Never invent availability or supplier acceptance. Do not submit duplicate requests to test the connector.
+Explain that the request does **not** reserve a vehicle or collect payment, and that OlaChill replies by email. Personal data is handled under https://olachill.com/en/privacy-policy. Never invent availability or supplier acceptance. Do not submit duplicate requests to test the connector.

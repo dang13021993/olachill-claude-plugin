@@ -13,7 +13,7 @@ This configuration-only Claude plugin connects to OlaChill's public remote MCP s
 - `.claude-plugin/plugin.json`: plugin metadata.
 - `.mcp.json`: the remote OlaChill MCP server (`https://olachill.com/mcp`).
 - `skills/japan-travel-finder/SKILL.md`: tours, experiences, tickets, ryokan, helicopters, golf, eSIM.
-- `skills/private-transport/SKILL.md`: airport transfers, chauffeurs, coaches and user-confirmed charter quotation requests.
+- `skills/private-transport/SKILL.md`: airport transfers, chauffeurs, coaches and charter quotation requests, which send the traveller's contact details to OlaChill only after they confirm.
 - `skills/booking-help/SKILL.md`: sends travellers to the official OlaChill booking pages; it never collects booking credentials in Claude.
 
 ## Existing bookings: website handoff only
@@ -22,7 +22,16 @@ Claude does not look up OlaChill booking records. For an existing booking, `get_
 
 ## Data handling
 
-The public catalogue needs no login. Contact details are passed only when a traveller explicitly asks Claude to send a charter quotation request; that request does not book, reserve or charge anything. No card data is collected. Prices are starting prices, dated reference prices or estimates; final prices, terms and payment stay on olachill.com.
+**Read-only tools.** Every tool except `request_charter_quote` is read-only. These tools take only trip details (place, date, number of travellers, luggage, budget, language) and take no name, email address, phone number, booking reference, password or payment data. They need no login.
+
+**The one tool that sends personal data: `request_charter_quote`.** Claude calls it only after showing the trip details and price estimate and after the traveller explicitly agrees to send the request (`user_confirmed: true`).
+
+- **What is sent:** the trip details (region, pickup, destination, dates, pickup time, passengers, luggage, vehicle), the traveller's name and email address, a phone number (required for Japan), and an optional company name and notes. The server also uses the caller's IP address to limit repeated requests.
+- **Who receives it:** MIA Co., Ltd. (OlaChill). Japan requests go to OlaChill's charter desk; requests for Schengen Europe go to OlaChill's European charter desk at olachillbus.com. For Japan, OlaChill may ask vetted bus operators for a price using the trip details only; operators do not see the traveller's contact details. Confirmation emails are delivered through OlaChill's email provider.
+- **What it is used for:** checking vehicle availability and emailing the traveller a quotation. The request does not book, reserve or charge anything, and it cannot read or change earlier requests or bookings.
+- **Retention and rights:** handled under the [OlaChill privacy policy](https://olachill.com/en/privacy-policy). Requests to see, correct or delete data: booking@olachill.com.
+
+No card data is collected. Prices are starting prices, dated reference prices or estimates; final prices, terms and payment stay on olachill.com.
 
 ## Test prompts
 

@@ -1,8 +1,8 @@
 {
   "name": "olachill-travel",
   "displayName": "OlaChill Travel",
-  "version": "1.0.2",
-  "description": "Find and compare Japan tours, attraction tickets, ryokan, private airport transfers, charter buses, helicopter flights, golf and eSIM services using OlaChill MCP.",
+  "version": "1.0.3",
+  "description": "Find and compare Japan tours, attraction tickets, ryokan, private airport transfers, charter buses, helicopter flights, golf and eSIM services using OlaChill MCP. All tools are read-only except one: when you ask, Claude can send a charter quotation request to OlaChill with your name, email and phone number.",
   "author": {
     "name": "MIA Co., Ltd.",
     "url": "https://olachill.com"
